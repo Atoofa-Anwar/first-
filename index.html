@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study With — Class 10 Notes Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --surface: #12121A;
+    --card: #1A1A26;
+    --border: #2A2A3E;
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --purple-glow: rgba(124,58,237,0.3);
+    --blue: #3B82F6;
+    --blue-light: #93C5FD;
+    --green: #10B981;
+    --green-light: #6EE7B7;
+    --orange: #F59E0B;
+    --orange-light: #FCD34D;
+    --red: #EF4444;
+    --text: #F1F0FF;
+    --text-dim: #8B8BA7;
+    --text-muted: #4A4A6A;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 8px var(--purple); transform: scale(1); }
+    50% { box-shadow: 0 0 20px var(--purple); transform: scale(1.2); }
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .nav-tag {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    color: var(--green);
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    padding: 4px 12px; border-radius: 50px;
+    letter-spacing: 0.05em;
+  }
+
+  .admin-btn {
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--text-dim);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 7px 16px; border-radius: 8px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .admin-btn:hover { color: var(--text); border-color: var(--purple-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    color: var(--orange-light);
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.08em;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--orange); animation: pulse 1.5s infinite;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .accent { color: var(--purple-light); }
+  .hero h1 .line2 { display: block; color: var(--text-dim); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 1.2rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800;
+    color: var(--purple-light);
+    display: block;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--purple);
+    color: white; font-weight: 600;
+    padding: 14px 28px; border-radius: 12px;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover { background: #6D28D9; transform: translateY(-2px); box-shadow: 0 0 40px rgba(124,58,237,0.6); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--text-dim); font-weight: 500;
+    padding: 14px 28px; border-radius: 12px;
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { color: var(--text); border-color: var(--purple-light); background: var(--card); }
+
+  /* ── MAIN CONTENT ── */
+  main { padding: 0 2rem 6rem; max-width: 1100px; margin: 0 auto; }
+
+  /* ── SECTION HEADING ── */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--purple-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 2rem; }
+
+  /* ── CATEGORY CARDS (3 big buttons) ── */
+  #categories { scroll-margin-top: 80px; }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  @media(max-width:700px) { .categories-grid { grid-template-columns: 1fr; } }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    transition: opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  .cat-card.notes::before { background: linear-gradient(90deg, var(--purple), var(--blue)); }
+  .cat-card.pyqs::before  { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .cat-card.imp::before   { background: linear-gradient(90deg, var(--green), var(--blue)); }
+
+  .cat-card:hover { transform: translateY(-6px); border-color: transparent; }
+  .cat-card.notes:hover { box-shadow: 0 20px 60px rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.3); }
+  .cat-card.pyqs:hover  { box-shadow: 0 20px 60px rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.3); }
+  .cat-card.imp:hover   { box-shadow: 0 20px 60px rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.3); }
+
+  .cat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .cat-card.notes .cat-icon { background: rgba(124,58,237,0.15); }
+  .cat-card.pyqs  .cat-icon { background: rgba(245,158,11,0.15); }
+  .cat-card.imp   .cat-icon { background: rgba(16,185,129,0.15); }
+
+  .cat-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 1.2rem; }
+
+  .cat-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 4px 12px; border-radius: 50px;
+    display: inline-block;
+  }
+
+  .cat-card.notes .cat-count { background: rgba(124,58,237,0.15); color: var(--purple-light); }
+  .cat-card.pyqs  .cat-count { background: rgba(245,158,11,0.15); color: var(--orange-light); }
+  .cat-card.imp   .cat-count { background: rgba(16,185,129,0.15); color: var(--green-light); }
+
+  .cat-arrow {
+    position: absolute; right: 1.5rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem; color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .cat-card:hover .cat-arrow { transform: translateY(-50%) translateX(4px); }
+
+  /* ── PANEL / SECTION CONTENT ── */
+  .content-panel {
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+  .content-panel.active { display: block; }
+
+  /* ── FILE LIST ── */
+  .files-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--text-dim); font-size: 0.88rem;
+    cursor: pointer; border: none; background: none;
+    font-family: var(--font-body);
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  .file-grid { display: grid; gap: 1rem; }
+
+  .file-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .file-card:hover { border-color: var(--purple-light); background: var(--surface); transform: translateX(4px); }
+
+  .file-thumb {
+    width: 48px; height: 56px;
+    border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+    position: relative;
+  }
+
+  .file-thumb.pdf  { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); }
+  .file-thumb.zip  { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); }
+
+  .file-ext {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-top: 3px;
+  }
+  .file-thumb.pdf .file-ext { background: rgba(239,68,68,0.2); color: #FCA5A5; }
+  .file-thumb.zip .file-ext { background: rgba(59,130,246,0.2); color: #93C5FD; }
+
+  .file-info { flex: 1; min-width: 0; }
+  .file-name {
+    font-weight: 600; font-size: 0.95rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+  .file-meta { font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 1rem; }
+
+  .file-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .file-tag {
+    font-size: 0.68rem; font-family: var(--font-mono);
+    padding: 2px 8px; border-radius: 4px;
+    background: rgba(124,58,237,0.12); color: var(--purple-light);
+  }
+
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--purple);
+    color: white; font-weight: 600; font-size: 0.82rem;
+    padding: 8px 16px; border-radius: 8px;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.2s; white-space: nowrap;
+    box-shadow: 0 0 16px rgba(124,58,237,0.3);
+  }
+  .dl-btn:hover { background: #6D28D9; box-shadow: 0 0 24px rgba(124,58,237,0.5); }
+
+  .empty-state {
+    text-align: center; padding: 4rem 2rem;
+    color: var(--text-muted);
+  }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-state p { font-size: 0.95rem; }
+
+  /* ── ADMIN MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    width: 100%; max-width: 520px;
+    padding: 2.5rem;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text-dim); width: 32px; height: 32px;
+    border-radius: 8px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .modal-sub { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 2rem; }
+
+  /* ── LOGIN FORM ── */
+  .login-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 0.82rem; color: var(--text-dim); font-weight: 500; }
+
+  .form-input {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    color: var(--text); font-family: var(--font-body);
+    font-size: 0.95rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--purple-light); }
+
+  .form-submit {
+    background: var(--purple); color: white;
+    border: none; border-radius: 10px; padding: 13px;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 1rem; cursor: pointer;
+    transition: all 0.2s; margin-top: 0.5rem;
+    box-shadow: 0 0 24px rgba(124,58,237,0.4);
+  }
+  .form-submit:hover { background: #6D28D9; }
+
+  .error-msg {
+    color: var(--red); font-size: 0.82rem;
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);
+    padding: 10px 14px; border-radius: 8px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-panel { display: none; flex-direction: column; gap: 1.5rem; }
+  .admin-panel.open { display: flex; }
+
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 16px; padding: 2.5rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--purple); background: rgba(124,58,237,0.05); }
+
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .upload-title { font-weight: 600; margin-bottom: 0.4rem; }
+  .upload-hint { font-size: 0.82rem; color: var(--text-muted); }
+
+  #fileInput { display: none; }
+
+  .upload-fields { display: flex; flex-direction: column; gap: 1rem; }
+
+  .select-input {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    color: var(--text); font-family: var(--font-body);
+    font-size: 0.95rem; outline: none; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .select-input:focus { border-color: var(--purple-light); }
+  .select-input option { background: var(--card); }
+
+  .upload-btn {
+    background: var(--green); color: var(--bg);
+    border: none; border-radius: 10px; padding: 13px;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 1rem; cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 0 24px rgba(16,185,129,0.3);
+  }
+  .upload-btn:hover { background: #059669; }
+
+  .admin-files-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .admin-file-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; font-size: 0.88rem;
+  }
+
+  .del-btn {
+    margin-left: auto; background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: var(--red); border-radius: 6px;
+    padding: 4px 10px; cursor: pointer; font-size: 0.78rem;
+    font-family: var(--font-body); transition: all 0.2s;
+  }
+  .del-btn:hover { background: rgba(239,68,68,0.2); }
+
+  .progress-bar {
+    height: 4px; background: var(--border); border-radius: 4px; overflow: hidden;
+    display: none; margin-top: 0.5rem;
+  }
+  .progress-fill {
+    height: 100%; background: var(--purple);
+    border-radius: 4px; width: 0%;
+    transition: width 0.3s;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem; text-align: center;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  footer span { color: var(--purple-light); font-weight: 600; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 20px;
+    font-size: 0.88rem; z-index: 999;
+    display: none; align-items: center; gap: 8px;
+    animation: slideUp 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .toast.show { display: flex; }
+  .toast.success { border-color: rgba(16,185,129,0.4); }
+  .toast.error   { border-color: rgba(239,68,68,0.4); }
+
+  /* Scroll smooth */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-dot"></div>
+    Study With
+  </div>
+  <div class="nav-right">
+    <div class="nav-tag">Class 10 · CBSE · 2026</div>
+    <button class="admin-btn" onclick="openAdminModal()">🔐 Admin</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">· CBSE Class 10</div>
+  <h1>
+    Notes jo <span class="accent">kisi ke</span>
+    <span class="line2">paas nahi hain</span>
+  </h1>
+  <p class="hero-sub">
+    Chapter-wise Notes, Previous Year Questions aur Important Questions —
+    sabkuch ek jagah.
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="totalFiles">0</span>
+      <span class="stat-label">PDFs Available</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10+</span>
+      <span class="stat-label">Chapters</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Best Notes</span>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="scrollToContent()">📚 Notes Download karo</button>
+    <button class="btn-secondary" onclick="scrollToContent()">Previous Year Questions →</button>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+  <div id="categories">
+    <p class="section-label">Study Material</p>
+    <h2 class="section-title">Kya dhundh rahe ho?</h2>
+    <p class="section-sub">Chapter select karo, phir apna material choose karo aur download karo.</p>
+
+    <div class="categories-grid">
+      <div class="cat-card notes" onclick="showPanel('notes')">
+        <div class="cat-icon">📖</div>
+        <div class="cat-title">Chapter Notes</div>
+        <div class="cat-desc">Puri chapter ki simple language mein notes — Hindi + English dono.</div>
+        <div class="cat-count" id="notesCount">0 PDFs</div>
+        <div class="cat-arrow">→</div>
+      </div>
+
+      <div class="cat-card pyqs" onclick="showPanel('pyqs')">
+        <div class="cat-icon">📋</div>
+        <div class="cat-title">Previous Year Questions</div>
+        <div class="cat-desc">10 saal ke PYQs with full model answers — CBSE board format mein.</div>
+        <div class="cat-count" id="pyqsCount">0 PDFs</div>
+        <div class="cat-arrow">→</div>
+      </div>
+
+      <div class="cat-card imp" onclick="showPanel('imp')">
+        <div class="cat-icon">🎯</div>
+        <div class="cat-title">Important Questions</div>
+        <div class="cat-desc">Most important Q&A — 1 mark se 5 mark tak — exam ke liye best.</div>
+        <div class="cat-count" id="impCount">0 PDFs</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- NOTES PANEL -->
+    <div class="content-panel" id="panel-notes">
+      <div class="files-header">
+        <button class="back-btn" onclick="hidePanel('notes')">← Back</button>
+        <p class="section-label" style="margin:0">📖 Chapter Notes</p>
+      </div>
+      <div class="file-grid" id="files-notes">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>Abhi koi notes nahi hai. Admin PDF upload karega tabhi dikhega!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PYQS PANEL -->
+    <div class="content-panel" id="panel-pyqs">
+      <div class="files-header">
+        <button class="back-btn" onclick="hidePanel('pyqs')">← Back</button>
+        <p class="section-label" style="margin:0">📋 Previous Year Questions</p>
+      </div>
+      <div class="file-grid" id="files-pyqs">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>Abhi koi PYQs nahi hai. Admin upload karega tabhi dikhega!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMP PANEL -->
+    <div class="content-panel" id="panel-imp">
+      <div class="files-header">
+        <button class="back-btn" onclick="hidePanel('imp')">← Back</button>
+        <p class="section-label" style="margin:0">🎯 Important Questions</p>
+      </div>
+      <div class="file-grid" id="files-imp">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>Abhi koi important questions nahi hain. Admin upload karega!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  Made with ❤️ by <span>Study With</span> · Provide best  Education for every student
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdminModal()">✕</button>
+
+    <!-- LOGIN -->
+    <div id="loginSection">
+      <h2>🔐 Admin Login</h2>
+      <p class="modal-sub">Sirf admin hi PDF upload kar sakta hai</p>
+      <div class="login-form">
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="adminPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="error-msg" id="loginError">❌ Wrong password! Try again.</div>
+        <button class="form-submit" onclick="doLogin()">Login →</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminSection">
+      <div>
+        <h2>⚡ Upload PDF</h2>
+        <p class="modal-sub">PDF select karo, category choose karo aur upload karo.</p>
+      </div>
+
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave()" ondrop="dropFile(event)">
+        <div class="upload-icon">📎</div>
+        <div class="upload-title" id="uploadTitle">PDF yahan drag karo ya click karo</div>
+        <div class="upload-hint">Only PDF files · Max 50MB</div>
+        <input type="file" id="fileInput" accept=".pdf" onchange="fileSelected(this)">
+      </div>
+
+      <div class="upload-fields">
+        <div class="form-group">
+          <label class="form-label">File Title (jo students ko dikhega)</label>
+          <input type="text" class="form-input" id="fileTitle" placeholder="e.g. Chapter 1 — Ultimate Notes">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="select-input" id="fileCategory">
+            <option value="notes">📖 Chapter Notes</option>
+            <option value="pyqs">📋 Previous Year Questions</option>
+            <option value="imp">🎯 Important Questions</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chapter</label>
+          <select class="select-input" id="fileChapter">
+            <option value="Chapter 1">Chapter 1 — Chemical Reactions</option>
+            <option value="Chapter 2">Chapter 2 — Acids, Bases & Salts</option>
+            <option value="Chapter 3">Chapter 3 — Metals & Non-Metals</option>
+            <option value="Chapter 4">Chapter 4 — Carbon & Compounds</option>
+            <option value="Chapter 5">Chapter 5 — Life Processes</option>
+            <option value="Chapter 6">Chapter 6 — Control & Coordination</option>
+            <option value="Chapter 7">Chapter 7 — Reproduction</option>
+            <option value="Chapter 8">Chapter 8 — Heredity & Evolution</option>
+            <option value="Chapter 9">Chapter 9 — Light</option>
+            <option value="Chapter 10">Chapter 10 — Electricity</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tags (comma separated, optional)</label>
+          <input type="text" class="form-input" id="fileTags" placeholder="e.g. NCERT, Bilingual, Hindi+English">
+        </div>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <button class="upload-btn" onclick="uploadFile()">📤 Upload PDF</button>
+
+      <!-- Uploaded files list -->
+      <div>
+        <p class="form-label" style="margin-bottom:0.6rem;">📁 Uploaded Files (Admin View)</p>
+        <div class="admin-files-list" id="adminFilesList">
+          <p style="color:var(--text-muted);font-size:0.82rem;">Koi file upload nahi hui abhi.</p>
+        </div>
+      </div>
+
+      <button onclick="doLogout()" style="background:none;border:1px solid var(--border);color:var(--text-dim);border-radius:8px;padding:8px 16px;cursor:pointer;font-family:var(--font-body);font-size:0.82rem;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-dim)'">
+        🚪 Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Admin password ─────────────────────────────
+const ADMIN_PASSWORD = "studywith2025";
+
+// ── State ──────────────────────────────────────
+let files = JSON.parse(localStorage.getItem('sw_files') || '[]');
+let selectedFile = null;
+let isAdmin = false;
+
+// ── Render on load ─────────────────────────────
+window.onload = () => {
+  renderAll();
+  updateStats();
+};
+
+function saveFiles() {
+  localStorage.setItem('sw_files', JSON.stringify(files));
+}
+
+function updateStats() {
+  document.getElementById('totalFiles').textContent = files.length;
+  document.getElementById('notesCount').textContent = files.filter(f=>f.category==='notes').length + ' PDFs';
+  document.getElementById('pyqsCount').textContent  = files.filter(f=>f.category==='pyqs').length  + ' PDFs';
+  document.getElementById('impCount').textContent   = files.filter(f=>f.category==='imp').length   + ' PDFs';
+}
+
+// ── Panel navigation ───────────────────────────
+function showPanel(cat) {
+  document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + cat).classList.add('active');
+  document.getElementById('categories').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  renderPanel(cat);
+}
+
+function hidePanel(cat) {
+  document.getElementById('panel-' + cat).classList.remove('active');
+}
+
+function scrollToContent() {
+  document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Render file list ───────────────────────────
+function renderAll() {
+  ['notes','pyqs','imp'].forEach(renderPanel);
+  updateStats();
+}
+
+function renderPanel(cat) {
+  const container = document.getElementById('files-' + cat);
+  const catFiles  = files.filter(f => f.category === cat);
+
+  if (catFiles.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>wait.....!</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = catFiles.map((f, idx) => `
+    <div class="file-card">
+      <div class="file-thumb pdf">
+        📄
+        <div class="file-ext">PDF</div>
+      </div>
+      <div class="file-info">
+        <div class="file-name">${f.title}</div>
+        <div class="file-meta">
+          <span>📚 ${f.chapter}</span>
+          <span>📅 ${f.date}</span>
+          <span>📦 ${f.size}</span>
+        </div>
+        <div class="file-tags">
+          ${(f.tags||[]).map(t=>`<span class="file-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <button class="dl-btn" onclick="downloadFile(${files.indexOf(f)})">
+        ⬇ Download
+      </button>
+    </div>
+  `).join('');
+}
+
+// ── Download ───────────────────────────────────
+function downloadFile(idx) {
+  const f = files[idx];
+  if (!f || !f.dataUrl) { showToast('❌ File not found!', 'error'); return; }
+
+  const a = document.createElement('a');
+  a.href = f.dataUrl;
+  a.download = f.filename || f.title + '.pdf';
+  a.click();
+  showToast('✅ Download start', 'success');
+}
+
+// ── Admin modal ────────────────────────────────
+function openAdminModal() {
+  document.getElementById('adminModal').classList.add('open');
+  if (isAdmin) showAdminPanel();
+  else showLoginPanel();
+}
+
+function closeAdminModal() {
+  document.getElementById('adminModal').classList.remove('open');
+}
+
+function showLoginPanel() {
+  document.getElementById('loginSection').style.display = 'block';
+  document.getElementById('adminSection').classList.remove('open');
+}
+
+function showAdminPanel() {
+  document.getElementById('loginSection').style.display = 'none';
+  document.getElementById('adminSection').classList.add('open');
+  renderAdminList();
+}
+
+function doLogin() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === ADMIN_PASSWORD) {
+    isAdmin = true;
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('adminPass').value = '';
+    showAdminPanel();
+    showToast('✅ Admin panel mein aapka swagat hai!', 'success');
+  } else {
+    document.getElementById('loginError').classList.add('show');
+  }
+}
+
+function doLogout() {
+  isAdmin = false;
+  closeAdminModal();
+  showToast('👋 Logout ho gaye!', 'success');
+}
+
+// ── File handling ──────────────────────────────
+function dragOver(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.add('drag');
+}
+
+function dragLeave() {
+  document.getElementById('uploadZone').classList.remove('drag');
+}
+
+function dropFile(e) {
+  e.preventDefault();
+  dragLeave();
+  const f = e.dataTransfer.files[0];
+  if (f && f.type === 'application/pdf') {
+    selectedFile = f;
+    document.getElementById('uploadTitle').textContent = '✅ ' + f.name;
+    if (!document.getElementById('fileTitle').value) {
+      document.getElementById('fileTitle').value = f.name.replace('.pdf','');
+    }
+  } else {
+    showToast('❌ Sirf PDF files allowed hain!', 'error');
+  }
+}
+
+function fileSelected(input) {
+  const f = input.files[0];
+  if (f) {
+    selectedFile = f;
+    document.getElementById('uploadTitle').textContent = '✅ ' + f.name;
+    if (!document.getElementById('fileTitle').value) {
+      document.getElementById('fileTitle').value = f.name.replace('.pdf','');
+    }
+  }
+}
+
+function uploadFile() {
+  const title    = document.getElementById('fileTitle').value.trim();
+  const category = document.getElementById('fileCategory').value;
+  const chapter  = document.getElementById('fileChapter').value;
+  const tagsRaw  = document.getElementById('fileTags').value.trim();
+  const tags     = tagsRaw ? tagsRaw.split(',').map(t=>t.trim()).filter(Boolean) : [];
+
+  if (!selectedFile) { showToast('❌ Pehle PDF file select karo!', 'error'); return; }
+  if (!title)         { showToast('❌ Title dalna zaroori hai!', 'error'); return; }
+
+  // Show progress
+  const pb = document.getElementById('progressBar');
+  const pf = document.getElementById('progressFill');
+  pb.style.display = 'block';
+  pf.style.width = '0%';
+
+  const reader = new FileReader();
+  reader.onprogress = (e) => {
+    if (e.lengthComputable) pf.style.width = (e.loaded/e.total*90) + '%';
+  };
+  reader.onload = (e) => {
+    pf.style.width = '100%';
+    setTimeout(() => {
+      const sizeKB = Math.round(selectedFile.size / 1024);
+      const sizeStr = sizeKB > 1024 ? (sizeKB/1024).toFixed(1)+' MB' : sizeKB+' KB';
+
+      const fileObj = {
+        id: Date.now(),
+        title, category, chapter, tags,
+        filename: selectedFile.name,
+        size: sizeStr,
+        date: new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}),
+        dataUrl: e.target.result,
+      };
+
+      files.push(fileObj);
+      saveFiles();
+      renderAll();
+      renderAdminList();
+
+      // Reset form
+      selectedFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('fileTitle').value = '';
+      document.getElementById('fileTags').value = '';
+      document.getElementById('uploadTitle').textContent = 'PDF yahan drag karo ya click karo';
+      pb.style.display = 'none';
+      pf.style.width = '0%';
+
+      showToast('✅ PDF successfully upload ', 'success');
+    }, 300);
+  };
+  reader.onerror = () => { showToast('❌ File read mein error aaya!', 'error'); pb.style.display='none'; };
+  reader.readAsDataURL(selectedFile);
+}
+
+function deleteFile(id) {
+  if (!confirm('Are you sure to delete this file.!')) return;
+  files = files.filter(f => f.id !== id);
+  saveFiles();
+  renderAll();
+  renderAdminList();
+  showToast('🗑 File are  deleted ', 'success');
+}
+
+function renderAdminList() {
+  const container = document.getElementById('adminFilesList');
+  if (files.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.82rem;">wait......</p>';
+    return;
+  }
+  container.innerHTML = files.map(f => `
+    <div class="admin-file-row">
+      <span>📄</span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${f.title}</span>
+      <span style="color:var(--text-muted);font-size:0.75rem;">${f.chapter}</span>
+      <button class="del-btn" onclick="deleteFile(${f.id})">🗑 Delete</button>
+    </div>
+  `).join('');
+}
+
+// ── Toast ──────────────────────────────────────
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Close modal on overlay click
+document.getElementById('adminModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAdminModal();
+});
+
+// Enter key on password
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAdminModal();
+});
+</script>
+</body>
+</html>
